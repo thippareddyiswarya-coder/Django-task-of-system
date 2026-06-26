@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Exam</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <h1>Add Exam</h1>
+
+    <form method="get" action="{% url 'add_exam' %}">
+        <label for="course">Filter subjects by course:</label>
+        <select name="course" id="course" onchange="this.form.submit()">
+            <option value="">-- Select Course --</option>
+            {% for c in courses %}
+                <option value="{{ c.id }}" {% if selected_course_id == c.id|stringformat:'s' %}selected{% endif %}>
+                    {{ c.code }} - {{ c.title }}
+                </option>
+            {% endfor %}
+        </select>
+        <noscript><button type="submit">Filter</button></noscript>
+    </form>
+
+    <hr>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Save</button>
+    </form>
+
+    <p><a href="{% url 'index' %}">Back to Index</a></p>
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>
+

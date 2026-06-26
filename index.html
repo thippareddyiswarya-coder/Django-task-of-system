@@ -1,0 +1,23 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Index</title>
+        <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    </head>
+<body>
+    <h1>This Is My Index Page</h1>
+
+    <ul>
+        <li><a href="{% url 'add_student' %}">Add Student</a></li>
+        <li><a href="{% url 'add_teacher' %}">Add Teacher</a></li>
+        <li><a href="{% url 'add_course' %}">Add Course</a></li>
+        <li><a href="{% url 'add_subject' %}">Add Subject</a></li>
+        <li><a href="{% url 'add_exam' %}">Add Exam</a></li>
+    </ul>
+
+    <script src="{% static 'js/script.js' %}"></script>
+    <img src="{% static 'images/img.jpg' %}">
+
+</body>
+</html>
